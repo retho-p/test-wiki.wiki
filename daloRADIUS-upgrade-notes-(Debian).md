@@ -58,9 +58,9 @@ systemctl status freeradius --no-pager
 
 ## 7. Test & finalize
 
-1. Open daloRADIUS in your browser and log in.
-2. Go to **Config → General → Users Settings** and hit **Apply** to finalize `daloradius.conf.php`.
-3. Confirm the app behaves as expected.
+1.  Open daloRADIUS in your browser and log in.
+2.  Go to **Config → General → Users Settings** and hit **Apply** to finalize `daloradius.conf.php`.
+3.  Confirm the app behaves as expected.
 
 ## 8. Archive backups
 
@@ -73,6 +73,6 @@ mv /root/daloradius-files-*.tar.gz /root/raddb-*.sql /root/daloradius-backups/
 
 That's basically it. Adapt paths if you changed the install location, and restart whatever reverse proxy you use if it isn't Apache.
 
----
+***
 
 *Credits: these notes were created by **Filippo Lauria**, based on the [post](../issues/703#issuecomment-4799205968) by @CookieSource.*

@@ -1,18 +1,19 @@
 This guide will walk you through the process of deploying a **basic open-source AAA infrastructure** on a dedicated instance of [AlmaLinux](https://almalinux.org/get-almalinux/). The configuration below was tested on AlmaLinux 10:
 
 Package\OS|AlmaLinux 10|
---|--|
+\--|--|
 [MariaDB](https://mariadb.org/download/)|10.11
 [FreeRADIUS](https://freeradius.org/releases/)|3.2.x
 [Apache HTTP Server](https://httpd.apache.org/download.cgi)|2.4.x
 [PHP](https://www.php.net/downloads.php)|8.3.x
 
 # Prerequisites
+
 Before proceeding with the installation, please ensure the following:
 
-1. You have **root** access to the system.
-2. You have a basic understanding of the Linux command line.
-3. The system has network access to the AlmaLinux, CRB, EPEL, GitHub, and PEAR package repositories.
+1.  You have **root** access to the system.
+2.  You have a basic understanding of the Linux command line.
+3.  The system has network access to the AlmaLinux, CRB, EPEL, GitHub, and PEAR package repositories.
 
 It is highly recommended to execute the following commands before installing any component:
 
@@ -193,7 +194,7 @@ git clone https://github.com/lirantal/daloradius.git
 
 The Architecture overview section specifies that daloRADIUS shares certain database tables with FreeRADIUS. Therefore, it is essential to load the schemas in the correct order: the FreeRADIUS base schema first, then the daloRADIUS base schema, then every migration in alphabetical order, and finally the performance indexes. This can be accomplished by executing the following commands:
 
-```bash
+````bash
 cd /var/www/daloradius/contrib/db
 
 # Set the database password
@@ -223,7 +224,7 @@ Afterwards, it is necessary to create the log directories for `daloradius/operat
 
 ```bash
 mkdir -p /var/log/httpd/daloradius/{operators,users}
-```
+````
 
 As daloRADIUS has two distinct interfaces, one reserved for `operators` (i.e. privileged users) named **RADIUS Management application** and the other reserved for regular `users` named **User Portal application**, it is necessary to create two separate Apache virtual hosts.
 
@@ -345,23 +346,23 @@ systemctl restart httpd
 
 To ensure proper functionality of daloRADIUS, follow these steps to access the RADIUS Management and User Portal applications:
 
-1. **RADIUS Management application**: Access the application using the URL [http://daloradius.example.org:8000](http://daloradius.example.org:8000). Replace `daloradius.example.org` with the domain name or IP address associated with your system.
+1.  **RADIUS Management application**: Access the application using the URL <http://daloradius.example.org:8000>. Replace `daloradius.example.org` with the domain name or IP address associated with your system.
 
-2. **User Portal application**: Access the application using the URL [http://daloradius.example.org](http://daloradius.example.org). Replace `daloradius.example.org` with the domain name or IP address associated with your system.
+2.  **User Portal application**: Access the application using the URL <http://daloradius.example.org>. Replace `daloradius.example.org` with the domain name or IP address associated with your system.
 
 The port numbers `80` and `8000` reflect the choices made in the previous sections of this guide. Please ensure that you have a web browser installed and a network connection to the daloRADIUS server.
 
 To log in to the RADIUS Management application, use the following default credentials:
 
-- Username: `administrator`
-- Password: `radius`
+*   Username: `administrator`
+*   Password: `radius`
 
 Upon logging in, it is highly recommended to **update the administrator's password with a strong one**. Follow these steps to change the password:
 
-1. Navigate to the "Config / Operators" section within the RADIUS Management application.
-2. Locate the option to change the password for the administrator account.
-3. Choose a new password that is secure, using a combination of uppercase and lowercase letters, numbers, and special characters.
-4. Save the changes to update the administrator's password.
+1.  Navigate to the "Config / Operators" section within the RADIUS Management application.
+2.  Locate the option to change the password for the administrator account.
+3.  Choose a new password that is secure, using a combination of uppercase and lowercase letters, numbers, and special characters.
+4.  Save the changes to update the administrator's password.
 
 You can also validate the local services from the command line:
 
@@ -390,4 +391,5 @@ radtest testuser testpass 127.0.0.1 0 testing123
 A successful response includes `Access-Accept`.
 
 # Credits
+
 This guide is based on the Debian installation guide created by **Filippo Lauria** and **Andrea De Vita**, adapted for AlmaLinux package names, service names, paths, SELinux, and firewalld.
